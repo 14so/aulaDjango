@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>{{ filme.titulo }}</title>
+    <style>
+        :root{
+            --bg:#050505;
+            --card:#0e0e0e;
+            --muted:#9aa0a6;
+            --accent: rgba(6, 205, 145, 0.82);
+            --glass: rgba(255,255,255,0.03);
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0;
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            background: linear-gradient(180deg,var(--bg) 0%, #070707 60%);
+            color: #ffffff;
+            display:flex;
+            align-items:flex-start;
+            justify-content:center;
+            padding:40px;
+        }
+        .container{
+            width:100%;
+            max-width:650px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+            border:1px solid rgba(255,255,255,0.07);
+            border-radius:14px;
+            padding:38px;
+            box-shadow: 0 10px 30px rgba(2,6,23,0.7);
+            backdrop-filter: blur(7px);
+            text-align: center;
+        }
+        .brand{
+            display:flex;
+            gap:12px;
+            align-items:center;
+            justify-content:center;
+            margin-bottom:18px;
+        }
+        .logo{
+            width:48px;
+            height:48px;
+            border-radius:10px;
+            background:linear-gradient(135deg,#111,#1b1b1b);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            border:1px solid rgba(255,255,255,0.03)
+        }
+        .logo span{
+            font-weight:700;
+            color:var(--accent)
+        }
+        .capa{
+            width:220px;
+            height:320px;
+            object-fit: cover;
+            border-radius:12px;
+            margin-bottom:18px;
+            border:1px solid rgba(255,255,255,0.04);
+        }
+        p.lead{
+            margin:6px 0 18px;
+            color:var(--muted);
+            font-size:14px
+        }
+        .info{
+            font-size:15px;
+            color:var(--muted);
+            margin-top:18px;
+            text-align: left;
+        }
+
+        .actions{
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            margin-top:25px;
+        }
+        .action-btn{
+            background: rgba(16,185,129,0.12);
+            border: 1px solid rgba(16,185,129,0.22);
+            padding:10px 18px;
+            border-radius:12px;
+            color:var(--accent);
+            font-weight:600;
+            cursor:pointer;
+            transition:0.15s;
+        }
+        .action-btn:hover{
+            transform:translateY(-2px);
+            box-shadow:0 6px 20px rgba(16,185,129,0.15);
+        }
+
+        .comentarios-box{
+            margin-top:35px;
+            text-align:left;
+        }
+        textarea{
+            width:100%;
+            height:90px;
+            margin-top:8px;
+            padding:12px;
+            font-size:14px;
+            background:#111;
+            border:1px solid rgba(255,255,255,0.12);
+            border-radius:10px;
+            color:white;
+            resize:none;
+        }
+        .btn-enviar{
+            margin-top:12px;
+            width:100%;
+            padding:12px;
+            border-radius:10px;
+            border:0;
+            background:linear-gradient(90deg, rgba(16,185,129,0.25), rgba(16,185,129,0.18));
+            color:var(--accent);
+            font-weight:600;
+            cursor:pointer;
+        }
+
+        .btn-voltar{
+            margin-top:25px;
+            display:block;
+            padding:12px;
+            background: rgba(255,255,255,0.05);
+            border-radius:10px;
+            color: var(--accent);
+            font-weight:600;
+            text-decoration:none;
+        }
+        .btn-voltar:hover{
+            background: rgba(255,255,255,0.08);
+        }
+
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- CABEÇALHO -->
+    <div class="brand">
+        <div class="logo"><span>UP</span></div>
+        <h1>{{ filme.titulo }}</h1>
+    </div>
+
+    <!--CAPA DO FILME-->
+    <img class="capa" src="{{ filme.capa_filmes.url }}" alt="Capa do Filme">
+
+    <p class="lead">{{ filme.categoria }} • {{ filme.ano_de_lancamento }}</p>
+
+    <!-- DESCRIÇÃO -->
+    <div class="info">
+        <p><strong>Descrição:</strong></p>
+        <p>{{ filme.sinopse }}</p>
+        <p>Curtidas: {{ filme.curtida }}</p>
+    </div>
+
+    <!-- LIKE E FAVORITO -->
+    <div class="actions">
+        <form method="POST" action="{% url 'curtir' filme.id %}">
+    {% csrf_token %}
+    <button class="action-btn" type="submit">👍 Curtir</button>
+</form>
+        <button class="action-btn">⭐ Favoritar</button>
+        </form>
+    </div>
+
+    <!-- COMENTÁRIO -->
+    <div class="comentarios-box">
+        <h3>Deixe um comentário:</h3>
+        <form method="POST">
+            {% csrf_token %}
+            <textarea name="comentario" placeholder="Escreva algo sobre o filme..."></textarea>
+            <button class="btn-enviar" type="submit">Enviar Comentário</button>
+        </form>
+    </div>
+
+    <!-- VOLTAR -->
+    <a href="{% url 'filmes' %}" class="btn-voltar">⬅ Voltar ao Catálogo</a>
+
+</div>
+</body>
+</html>

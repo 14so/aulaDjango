@@ -1,0 +1,157 @@
+:root{
+    --bg:#050505;
+    --card:#0e0e0e;
+    --muted:#9aa0a6;
+    --accent: rgba(6, 205, 145, 0.82); /* verde suave */
+    --glass: rgba(255,255,255,0.03);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: linear-gradient(180deg,var(--bg) 0%, #070707 60%);
+    color: #ffffff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  
+  .container{
+    width:100%;
+    max-width:420px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);
+    border-radius:12px;
+    padding:28px;
+    box-shadow: 0 10px 30px rgba(2,6,23,0.7);
+    backdrop-filter: blur(6px);
+  }
+  
+  .brand{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-bottom:18px;
+  }
+  .logo{
+    width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#111,#1b1b1b);
+    display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.03)
+  }
+  .logo span{font-weight:700;color:var(--accent)}
+  h1{font-size:20px;margin:0}
+  p.lead{margin:6px 0 18px;color:var(--muted);font-size:13px}
+  
+  .form-group{margin-bottom:14px}
+  label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+  input[type="text"], input[type="password"], input[type="email"]{
+    width:100%;
+    padding:12px 14px;
+    border-radius:8px;
+    border:1px solid rgba(255,255,255,0.04);
+    background:var(--glass);
+    color: #eef6f5;
+    outline:none;
+    font-size:14px;
+  }
+  input::placeholder{color:rgba(17, 104, 126, 0.45)}
+  input:focus{box-shadow:0 6px 18px rgba(16,185,129,0.06);border-color:rgba(14, 199, 212, 0.664)}
+  
+  .pw-row{display:flex;gap:8px}
+  .pw-row input{flex:1}
+  .toggle-pw{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:0 10px;border-radius:8px;color:var(--muted);cursor:pointer}
+  
+  .actions{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+  .actions a{color:var(--muted);font-size:13px;text-decoration:none}
+  
+  .btn{
+    width:100%;
+    margin-top:16px;
+    padding:12px 14px;
+    border-radius:10px;
+    border:0;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+    background:linear-gradient(90deg, rgba(16,185,129,0.14), rgba(16,185,129,0.08));
+    color:var(--accent);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(16,185,129,0.06)}
+  
+  .divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--muted);font-size:13px}
+  .divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.03);border-radius:2px}
+  
+  .small{font-size:13px;color:var(--muted);text-align:center}
+  .carousel-img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    background-color: #000;
+    border-radius: 12px;
+}
+
+  @media (max-width:420px){
+    .container{padding:20px}
+    .logo{width:44px;height:44px}
+  }
+.menu-simples {
+  width: 100%;
+  padding: 10px 20px;
+  font-family: 'Segoe UI', sans-serif;
+  background: transparent; /* leve e clean */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.menu-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--accent, #007bff);
+  text-decoration: none;
+}
+
+.menu-links {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-links li a {
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.menu-links li a:hover {
+  color: var(--accent, #007bff);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .menu-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .menu-links {
+    flex-direction: column;
+    width: 100%;
+  }
+  .menu-links li a {
+    padding: 6px 0;
+  }
+}
